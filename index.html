@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beauty Salon LORO - Professional hair styling, coloring, and beauty services in Tbilisi, Georgia. Book your appointment today!">
+    <meta name="keywords" content="beauty salon, hair salon, Tbilisi, haircut, hair coloring, LORO, Elbrus">
+    <title>Beauty Salon LORO | Tbilisi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lavender-50: #faf5ff;
+            --lavender-100: #f3e8ff;
+            --lavender-200: #e9d5ff;
+            --lavender-300: #d8b4fe;
+            --lavender-400: #c084fc;
+            --lavender-500: #a855f7;
+            --lavender-600: #9333ea;
+            --lavender-700: #7e22ce;
+            --white: #ffffff;
+            --white-90: rgba(255, 255, 255, 0.9);
+            --white-70: rgba(255, 255, 255, 0.7);
+            --white-50: rgba(255, 255, 255, 0.5);
+            --white-20: rgba(255, 255, 255, 0.2);
+            --white-10: rgba(255, 255, 255, 0.1);
+            --text-dark: #2d1b4e;
+            --text-medium: #5b3d7a;
+            --text-light: #8b6aae;
+            --shadow-sm: 0 2px 8px rgba(139, 92, 246, 0.08);
+            --shadow-md: 0 8px 30px rgba(139, 92, 246, 0.12);
+            --shadow-lg: 0 20px 60px rgba(139, 92, 246, 0.15);
+            --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.2);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 30px;
+            --radius-xl: 40px;
+            --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Georgian', sans-serif;
+            background: var(--lavender-50);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--lavender-300);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: var(--lavender-200);
+            top: 50%;
+            right: -80px;
+            animation-delay: -7s;
+            animation-duration: 25s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--lavender-400);
+            bottom: -100px;
+            left: 30%;
+            animation-delay: -14s;
+            animation-duration: 22s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(60px, -40px) scale(1.1); }
+            50% { transform: translate(-30px, 60px) scale(0.95); }
+            75% { transform: translate(40px, 30px) scale(1.05); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-fast);
+            backdrop-filter: blur(0px);
+        }
+
+        .navbar.scrolled {
+            background: rgba(250, 245, 255, 0.85);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(139, 92, 246, 0.08);
+            padding: 12px 40px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--lavender-600);
+            text-decoration: none;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .nav-logo span {
+            color: var(--lavender-400);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition-fast);
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--lavender-400), var(--lavender-600));
+            border-radius: 2px;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--lavender-600);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 4px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--lavender-100);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--lavender-400), var(--lavender-600));
+            color: var(--white);
+            box-shadow: 0 2px 10px rgba(168, 85, 247, 0.3);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--lavender-600);
+            background: var(--lavender-50);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--lavender-600);
+            border-radius: 2px;
+            transition: var(--transition-fast);
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: var(--white);
+            border-radius: 50px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            border: 1px solid var(--lavender-100);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease forwards 0.3s;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--lavender-400);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--lavender-500), var(--lavender-700), var(--lavender-400));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--text-light);
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.7s;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            font-size: 1.05rem;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 48px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.9s;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 1.1s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-fast);
+            font-family: 'Inter', 'Noto Sans Georgian', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--lavender-400), var(--lavender-600));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--lavender-600);
+            border: 2px solid var(--lavender-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--lavender-400);
+            background: var(--lavender-50);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 1.5s;
+        }
+
+        .scroll-indicator .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid var(--lavender-300);
+            border-radius: 13px;
+            position: relative;
+        }
+
+        .scroll-indicator .mouse::after {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: var(--lavender-400);
+            border-radius: 2px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollMouse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollMouse {
+            0%, 100% { opacity: 1; top: 8px; }
+            50% { opacity: 0.3; top: 20px; }
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            color: var(--lavender-400);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 100px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--lavender-500);
+            margin-bottom: 12px;
+            padding: 6px 16px;
+            background: var(--lavender-100);
+            border-radius: 50px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 40px 32px;
+            text-align: center;
+            border: 1px solid var(--lavender-100);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--lavender-300), var(--lavender-500));
+            transform: scaleX(0);
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--lavender-200);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--lavender-100), var(--lavender-200));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--lavender-300), var(--lavender-500));
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .service-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--lavender-600);
+            transition: var(--transition-fast);
+        }
+
+        .service-card:hover .service-icon svg {
+            stroke: var(--white);
+        }
+
+        .service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: var(--transition-smooth);
+        }
+
+        .about-image-wrapper.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--lavender-200), var(--lavender-400));
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image .about-icon-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .about-icon-display svg {
+            width: 80px;
+            height: 80px;
+            stroke: var(--white);
+            opacity: 0.9;
+        }
+
+        .about-icon-display span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+
+        .about-image-decoration {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            border: 3px solid var(--lavender-300);
+            border-radius: var(--radius-md);
+            z-index: -1;
+        }
+
+        .about-content {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: var(--transition-smooth);
+        }
+
+        .about-content.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-content .section-label {
+            margin-bottom: 16px;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 28px;
+            font-size: 1.02rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--lavender-600);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ===== REVIEWS SECTION ===== */
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 36px 32px;
+            border: 1px solid var(--lavender-100);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .review-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--lavender-200);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--lavender-100);
+            line-height: 1;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender-300), var(--lavender-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .review-info {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .review-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 14px;
+        }
+
+        .review-stars svg {
+            width: 18px;
+            height: 18px;
+            fill: #fbbf24;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .contact-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px 32px;
+            border: 1px solid var(--lavender-100);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--lavender-300);
+        }
+
+        .contact-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--lavender-100), var(--lavender-200));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition-fast);
+        }
+
+        .contact-card:hover .contact-card-icon {
+            background: linear-gradient(135deg, var(--lavender-400), var(--lavender-600));
+        }
+
+        .contact-card-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--lavender-600);
+            transition: var(--transition-fast);
+        }
+
+        .contact-card:hover .contact-card-icon svg {
+            stroke: var(--white);
+        }
+
+        .contact-card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-card-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .contact-card-content .action-hint {
+            font-size: 0.78rem;
+            color: var(--lavender-500);
+            font-weight: 500;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact-card-content .action-hint svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--lavender-500);
+        }
+
+        .map-wrapper {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--lavender-100);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .map-wrapper.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: none;
+            display: block;
+        }
+
+        .map-overlay-link {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-fast);
+            border: 1px solid var(--lavender-100);
+        }
+
+        .map-overlay-link:hover {
+            background: var(--lavender-50);
+            border-color: var(--lavender-300);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-overlay-link .map-link-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-overlay-link .map-link-text strong {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .map-overlay-link .map-link-text span {
+            font-size: 0.78rem;
+            color: var(--lavender-500);
+            font-weight: 500;
+        }
+
+        .map-overlay-link .map-link-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--lavender-400), var(--lavender-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .map-overlay-link .map-link-arrow svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--white);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, var(--lavender-700), var(--lavender-600));
+            padding: 60px 24px 30px;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white-10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--white-20);
+            transform: translateY(-3px);
+        }
+
+        .footer-social a svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--white-10);
+            font-size: 0.85rem;
+            color: var(--white-70);
+            position: relative;
+        }
+
+        /* ===== FLOATING PARTICLES ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--lavender-300);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px) scale(1);
+            }
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 14px 20px;
+            }
+
+            .navbar.scrolled {
+                padding: 10px 20px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                padding: 40px;
+                box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+                transition: var(--transition-smooth);
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-content .section-title {
+                text-align: center;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 70px 16px;
+            }
+
+            .hero {
+                padding: 100px 16px 60px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .about-stats {
+                gap: 24px;
+            }
+
+            .contact-card {
+                padding: 20px;
+            }
+        }
+
+        /* ===== MOBILE OVERLAY ===== */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">LO<span>RO</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services" data-i18n="nav_services">სერვისები</a></li>
+            <li><a href="#about" data-i18n="nav_about">ჩვენს შესახებ</a></li>
+            <li><a href="#reviews" data-i18n="nav_reviews">შეფასებები</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">კონტაქტი</a></li>
+            <li>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ge" id="lang-ge">GE</button>
+                    <button class="lang-btn" data-lang="en" id="lang-en">EN</button>
+                    <button class="lang-btn" data-lang="ru" id="lang-ru">RU</button>
+                </div>
+            </li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-badge">
+            <div class="dot"></div>
+            <span data-i18n="hero_badge">პრემიუმ სილამაზის სალონი თბილისში</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="gradient-text">Beauty Salon</span><br>
+            <span class="gradient-text">LORO</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">სილამაზე ჩვენი ხელოვნებაა</p>
+        <p class="hero-description" data-i18n="hero_description">
+            შეხვდით ელბრუსს — პროფესიონალ სტილისტს, რომელიც თქვენს ხედვას რეალობად აქცევს. 
+            თმის შეჭრა, შეღებვა, კერატინი და მრავალი სხვა — ყველაფერი ერთ სახლში.
+        </p>
+        <div class="hero-actions">
+            <a href="tel:+995597054146" class="btn btn-primary" id="hero-call-btn">
+                <span class="btn-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <span data-i18n="hero_call">დარეკეთ ახლავე</span>
+            </a>
+            <a href="#contact" class="btn btn-outline" id="hero-location-btn">
+                <span class="btn-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <span data-i18n="hero_location">მისამართი</span>
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-header reveal-up">
+            <div class="section-label" data-i18n="services_label">სერვისები</div>
+            <h2 class="section-title" data-i18n="services_title">ჩვენი სერვისები</h2>
+            <p class="section-desc" data-i18n="services_desc">პროფესიონალური მომსახურება, რომელიც თქვენს სილამაზეს ახალ დონეზე აიყვანს</p>
+        </div>
+        <div class="services-grid">
+            <!-- Haircut -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_haircut">თმის შეჭრა</h3>
+                <p class="service-desc" data-i18n="service_haircut_desc">პროფესიონალური თმის შეჭრა თქვენი ინდივიდუალური სტილის მიხედვით</p>
+            </div>
+            <!-- Hair Coloring -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_coloring">თმის შეღებვა</h3>
+                <p class="service-desc" data-i18n="service_coloring_desc">ბალაიაჟი, ჰაილაითსი, სრული შეღებვა — ნებისმიერი ფერი და ტექნიკა</p>
+            </div>
+            <!-- Keratin -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_keratin">კერატინი</h3>
+                <p class="service-desc" data-i18n="service_keratin_desc">კერატინით მკურნალობა — ჯანმრთელი, ბრწყინვალე და რბილი თმა</p>
+            </div>
+            <!-- Styling -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_styling">სტაილინგი</h3>
+                <p class="service-desc" data-i18n="service_styling_desc">პროფესიონალური თმის დაწყობა ყოველდღიურობისა და განსაკუთრებული ღონისძიებებისთვის</p>
+            </div>
+            <!-- Extensions -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_extensions">თმის დაგრძელება</h3>
+                <p class="service-desc" data-i18n="service_extensions_desc">K-tip და სხვა ტიპის თმის დაგრძელება მაღალი ხარისხის მასალით</p>
+            </div>
+            <!-- Consultation -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="service-name" data-i18n="service_consultation">კონსულტაცია</h3>
+                <p class="service-desc" data-i18n="service_consultation_desc">უფასო კონსულტაცია თქვენი სტილის და მოვლის შესახებ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="about-container">
+            <div class="about-image-wrapper">
+                <div class="about-image">
+                    <div class="about-icon-display">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                        </svg>
+                        <span>LORO</span>
+                    </div>
+                </div>
+                <div class="about-image-decoration"></div>
+            </div>
+            <div class="about-content">
+                <div class="section-label" data-i18n="about_label">ჩვენს შესახებ</div>
+                <h2 class="section-title" data-i18n="about_title">სადაც სილამაზე ხელოვნებას ხვდება</h2>
+                <p data-i18n="about_text">
+                    Beauty Salon LORO — ეს არის ადგილი, სადაც თქვენი თმა საუკეთესო ხელებშია. 
+                    ელბრუსი, სალონის სტილისტი და დამფუძნებელი, წლების გამოცდილებით და აღიარებული 
+                    ოსტატობით ქმნის თქვენთვის იდეალურ სტილს. ინდივიდუალური მიდგომა ყველა 
+                    კლიენტის მიმართ — ჩვენი მთავარი ღირებულებაა.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label" data-i18n="stat_years">წელი</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label" data-i18n="stat_clients">კლიენტი</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5.0</div>
+                        <div class="stat-label" data-i18n="stat_rating">რეიტინგი</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section" id="reviews">
+        <div class="section-header reveal-up">
+            <div class="section-label" data-i18n="reviews_label">შეფასებები</div>
+            <h2 class="section-title" data-i18n="reviews_title">რას ამბობენ ჩვენი კლიენტები</h2>
+            <p class="section-desc" data-i18n="reviews_desc">ნამდვილი შეფასებები Google Maps-დან</p>
+        </div>
+        <div class="reviews-container">
+            <div class="reviews-grid">
+                <!-- Review 1 - Maria Ush -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-info">
+                            <div class="review-name">Maria Ush</div>
+                            <div class="review-meta">
+                                <span>⭐ 5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="review-text" data-i18n="review_1">"I absolutely loved my experience at this salon and with Elbrus. The haircut turned out amazing — stylish, fresh, and perfectly suited to me. The hair coloring is also beautiful, the color is incredible and exactly what I wanted."</p>
+                </div>
+
+                <!-- Review 2 - Esther Kofman -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">E</div>
+                        <div class="review-info">
+                            <div class="review-name">Esther Kofman</div>
+                            <div class="review-meta">
+                                <span>⭐ 5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="review-text" data-i18n="review_2">"Elbrus, your artistry transformed my haircut and color into the BEST I've ever experienced! Your talent and craftsmanship are truly exceptional. If only you were closer, you'd be my permanent hairstylist. Until next time in Tbilisi!"</p>
+                </div>
+
+                <!-- Review 3 - Morgan H. -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-info">
+                            <div class="review-name">Morgan H.</div>
+                            <div class="review-meta">
+                                <span>⭐ 5.0</span>
+                                <span>· Local Guide</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="review-text" data-i18n="review_3">"I am a traveler and move around from country to country regularly so I have to trust reviews and get my hair done by strangers. It's very rare that I find a hairdresser I like so much — Elbrus is truly exceptional!"</p>
+                </div>
+
+                <!-- Review 4 - Evgenia D -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">E</div>
+                        <div class="review-info">
+                            <div class="review-name">Evgenia D</div>
+                            <div class="review-meta">
+                                <span>⭐ 5.0</span>
+                                <span>· Local Guide</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="review-text" data-i18n="review_4">"I had a terrific haircut which gets so many compliments. Elbrus is highly professional: he listened and gave suggestions on what I wanted without much pressure. Greetings from Boston!"</p>
+                </div>
+
+                <!-- Review 5 - Carla Espinosa -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">C</div>
+                        <div class="review-info">
+                            <div class="review-name">Carla Espinosa</div>
+                            <div class="review-meta">
+                                <span>⭐ 5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="review-text" data-i18n="review_5">"I travel a lot from one country to another and couldn't trust hairdressers I didn't know. Until I arrived in Tbilisi and saw the work at this salon. I loved the results. I got my hair dyed and cut, all on the recommendation of a good professional."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="section-header reveal-up">
+            <div class="section-label" data-i18n="contact_label">კონტაქტი</div>
+            <h2 class="section-title" data-i18n="contact_title">დაგვიკავშირდით</h2>
+            <p class="section-desc" data-i18n="contact_desc">მოგვწერეთ ან დაგვირეკეთ ვიზიტის დასაჯავშნად</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <!-- Phone Card -->
+                <a href="tel:+995597054146" class="contact-card" id="contact-phone-card">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-card-content">
+                        <h3 data-i18n="contact_phone_title">ტელეფონი</h3>
+                        <p>+995 597 054 146</p>
+                        <div class="action-hint">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            <span data-i18n="contact_phone_hint">დააჭირეთ დასარეკად</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Location Card -->
+                <a href="https://www.google.com/maps/place/Beauty+Salon+LORO/@41.7092062,44.7624857,15.5z/data=!4m6!3m5!1s0x404473338cad6f3d:0x20ab602e15b696eb!8m2!3d41.7087038!4d44.7642849!16s%2Fg%2F11clhqy7th?entry=ttu&g_ep=EgoyMDI2MDQwNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-map-card">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="contact-card-content">
+                        <h3 data-i18n="contact_location_title">მისამართი</h3>
+                        <p data-i18n="contact_location_address">თბილისი, საქართველო</p>
+                        <div class="action-hint">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            <span data-i18n="contact_location_hint">დააჭირეთ რუკაზე სანახავად</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Working Hours -->
+                <div class="contact-card" style="cursor: default;">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="contact-card-content">
+                        <h3 data-i18n="contact_hours_title">სამუშაო საათები</h3>
+                        <p data-i18n="contact_hours_text">ყოველდღე: 10:00 — 20:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2978.5!2d44.7624857!3d41.7087038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x404473338cad6f3d%3A0x20ab602e15b696eb!2sBeauty%20Salon%20LORO!5e0!3m2!1sen!2sge!4v1700000000000!5m2!1sen!2sge" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Beauty Salon LORO Location"></iframe>
+                <a href="https://www.google.com/maps/place/Beauty+Salon+LORO/@41.7092062,44.7624857,15.5z/data=!4m6!3m5!1s0x404473338cad6f3d:0x20ab602e15b696eb!8m2!3d41.7087038!4d44.7642849!16s%2Fg%2F11clhqy7th?entry=ttu&g_ep=EgoyMDI2MDQwNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="map-overlay-link" id="map-open-link">
+                    <div class="map-link-text">
+                        <strong data-i18n="map_open_title">გახსენით Google Maps-ში</strong>
+                        <span data-i18n="map_open_subtitle">დეტალური მარშრუტისთვის დააჭირეთ</span>
+                    </div>
+                    <div class="map-link-arrow">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">LORO</div>
+            <div class="footer-social">
+                <a href="tel:+995597054146" aria-label="Phone" id="footer-phone-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </a>
+                <a href="https://www.google.com/maps/place/Beauty+Salon+LORO/@41.7092062,44.7624857,15.5z/data=!4m6!3m5!1s0x404473338cad6f3d:0x20ab602e15b696eb!8m2!3d41.7087038!4d44.7642849!16s%2Fg%2F11clhqy7th?entry=ttu&g_ep=EgoyMDI2MDQwNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Location" id="footer-map-link">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Beauty Salon LORO. <span data-i18n="footer_rights">ყველა უფლება დაცულია.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== TRANSLATIONS =====
+        const translations = {
+            ge: {
+                nav_services: 'სერვისები',
+                nav_about: 'ჩვენს შესახებ',
+                nav_reviews: 'შეფასებები',
+                nav_contact: 'კონტაქტი',
+                hero_badge: 'პრემიუმ სილამაზის სალონი თბილისში',
+                hero_subtitle: 'სილამაზე ჩვენი ხელოვნებაა',
+                hero_description: 'შეხვდით ელბრუსს — პროფესიონალ სტილისტს, რომელიც თქვენს ხედვას რეალობად აქცევს. თმის შეჭრა, შეღებვა, კერატინი და მრავალი სხვა — ყველაფერი ერთ სახლში.',
+                hero_call: 'დარეკეთ ახლავე',
+                hero_location: 'მისამართი',
+                scroll_down: 'გადაფურცლეთ',
+                services_label: 'სერვისები',
+                services_title: 'ჩვენი სერვისები',
+                services_desc: 'პროფესიონალური მომსახურება, რომელიც თქვენს სილამაზეს ახალ დონეზე აიყვანს',
+                service_haircut: 'თმის შეჭრა',
+                service_haircut_desc: 'პროფესიონალური თმის შეჭრა თქვენი ინდივიდუალური სტილის მიხედვით',
+                service_coloring: 'თმის შეღებვა',
+                service_coloring_desc: 'ბალაიაჟი, ჰაილაითსი, სრული შეღებვა — ნებისმიერი ფერი და ტექნიკა',
+                service_keratin: 'კერატინი',
+                service_keratin_desc: 'კერატინით მკურნალობა — ჯანმრთელი, ბრწყინვალე და რბილი თმა',
+                service_styling: 'სტაილინგი',
+                service_styling_desc: 'პროფესიონალური თმის დაწყობა ყოველდღიურობისა და განსაკუთრებული ღონისძიებებისთვის',
+                service_extensions: 'თმის დაგრძელება',
+                service_extensions_desc: 'K-tip და სხვა ტიპის თმის დაგრძელება მაღალი ხარისხის მასალით',
+                service_consultation: 'კონსულტაცია',
+                service_consultation_desc: 'უფასო კონსულტაცია თქვენი სტილის და მოვლის შესახებ',
+                about_label: 'ჩვენს შესახებ',
+                about_title: 'სადაც სილამაზე ხელოვნებას ხვდება',
+                about_text: 'Beauty Salon LORO — ეს არის ადგილი, სადაც თქვენი თმა საუკეთესო ხელებშია. ელბრუსი, სალონის სტილისტი და დამფუძნებელი, წლების გამოცდილებით და აღიარებული ოსტატობით ქმნის თქვენთვის იდეალურ სტილს. ინდივიდუალური მიდგომა ყველა კლიენტის მიმართ — ჩვენი მთავარი ღირებულებაა.',
+                stat_years: 'წელი',
+                stat_clients: 'კლიენტი',
+                stat_rating: 'რეიტინგი',
+                reviews_label: 'შეფასებები',
+                reviews_title: 'რას ამბობენ ჩვენი კლიენტები',
+                reviews_desc: 'ნამდვილი შეფასებები Google Maps-დან',
+                review_1: '"სალონში და ელბრუსთან გამოცდილებამ აბსოლუტურად მომხიბლა. თმის შეჭრის შედეგი საოცარი იყო — სტილური, სუფთა და იდეალურად შესაფერისი ჩემთვის. თმის შეღებვაც ულამაზესია, ფერი ზუსტად ის იყო რაც მინდოდა."',
+                review_2: '"ელბრუს, შენმა ნიჭმა ჩემი თმის შეჭრა და შეღებვა საუკეთესოდ აქცია, რაც ოდესმე გამომიცდია! შენი ნიჭიერება და ოსტატობა მართლაც განსაკუთრებულია. ნეტავ უფრო ახლოს იყო, ჩემი მუდმივი სტილისტი იქნებოდი!"',
+                review_3: '"მე მოგზაურ ვარ და ქვეყნიდან ქვეყანაში გადავდივარ, ამიტომ უცხო ადამიანებს ვენდობი. ძალიან იშვიათად ვპოულობ პარიკმახერს, რომელიც ასე მომწონს — ელბრუსი ნამდვილად განსაკუთრებულია!"',
+                review_4: '"მშვენიერი თმის შეჭრა მივიღე, რომელსაც ბევრი კომპლიმენტი მოჰყვა. ელბრუსი ძალიან პროფესიონალია: მოუსმინა ჩემს სურვილებს და ზეწოლის გარეშე შესთავაზა საუკეთესო გადაწყვეტა. მოკითხვა ბოსტონიდან!"',
+                review_5: '"ბევრს ვმოგზაურობ ქვეყნიდან ქვეყანაში და ვერ ვენდობოდი უცნობ პარიკმახერებს. სანამ თბილისში ჩამოვედი და ამ სალონის ნამუშევარი ვნახე. შედეგმა მოხიბლა. თმას შევიღებე და დავიჭერი, ყველაფერი კარგი პროფესიონალის რჩევით."',
+                contact_label: 'კონტაქტი',
+                contact_title: 'დაგვიკავშირდით',
+                contact_desc: 'მოგვწერეთ ან დაგვირეკეთ ვიზიტის დასაჯავშნად',
+                contact_phone_title: 'ტელეფონი',
+                contact_phone_hint: 'დააჭირეთ დასარეკად',
+                contact_location_title: 'მისამართი',
+                contact_location_address: 'თბილისი, საქართველო',
+                contact_location_hint: 'დააჭირეთ რუკაზე სანახავად',
+                contact_hours_title: 'სამუშაო საათები',
+                contact_hours_text: 'ყოველდღე: 10:00 — 20:00',
+                map_open_title: 'გახსენით Google Maps-ში',
+                map_open_subtitle: 'დეტალური მარშრუტისთვის დააჭირეთ',
+                footer_rights: 'ყველა უფლება დაცულია.'
+            },
+            en: {
+                nav_services: 'Services',
+                nav_about: 'About',
+                nav_reviews: 'Reviews',
+                nav_contact: 'Contact',
+                hero_badge: 'Premium Beauty Salon in Tbilisi',
+                hero_subtitle: 'Beauty is Our Art',
+                hero_description: 'Meet Elbrus — a professional stylist who turns your vision into reality. Haircuts, coloring, keratin treatments and much more — all under one roof.',
+                hero_call: 'Call Now',
+                hero_location: 'Our Location',
+                scroll_down: 'Scroll Down',
+                services_label: 'Services',
+                services_title: 'Our Services',
+                services_desc: 'Professional services that elevate your beauty to a new level',
+                service_haircut: 'Haircut',
+                service_haircut_desc: 'Professional haircuts tailored to your individual style',
+                service_coloring: 'Hair Coloring',
+                service_coloring_desc: 'Balayage, highlights, full color — any shade and technique',
+                service_keratin: 'Keratin Treatment',
+                service_keratin_desc: 'Keratin therapy for healthy, shiny, and silky hair',
+                service_styling: 'Styling',
+                service_styling_desc: 'Professional styling for everyday looks and special occasions',
+                service_extensions: 'Hair Extensions',
+                service_extensions_desc: 'K-tip and other hair extension types with premium materials',
+                service_consultation: 'Consultation',
+                service_consultation_desc: 'Free consultation about your style and hair care',
+                about_label: 'About Us',
+                about_title: 'Where Beauty Meets Artistry',
+                about_text: 'Beauty Salon LORO is the place where your hair is in the best hands. Elbrus, the salon\'s stylist and founder, creates the perfect style for you with years of experience and recognized mastery. An individual approach to every client is our core value.',
+                stat_years: 'Years',
+                stat_clients: 'Clients',
+                stat_rating: 'Rating',
+                reviews_label: 'Reviews',
+                reviews_title: 'What Our Clients Say',
+                reviews_desc: 'Real reviews from Google Maps',
+                review_1: '"I absolutely loved my experience at this salon and with Elbrus. The haircut turned out amazing — stylish, fresh, and perfectly suited to me. The hair coloring is also beautiful, the color is incredible and exactly what I wanted."',
+                review_2: '"Elbrus, your artistry transformed my haircut and color into the BEST I\'ve ever experienced! Your talent and craftsmanship are truly exceptional. If only you were closer, you\'d be my permanent hairstylist. Until next time in Tbilisi!"',
+                review_3: '"I am a traveler and move around from country to country regularly so I have to trust reviews and get my hair done by strangers. It\'s very rare that I find a hairdresser I like so much — Elbrus is truly exceptional!"',
+                review_4: '"I had a terrific haircut which gets so many compliments. Elbrus is highly professional: he listened and gave suggestions on what I wanted without much pressure. Greetings from Boston!"',
+                review_5: '"I travel a lot from one country to another and couldn\'t trust hairdressers I didn\'t know. Until I arrived in Tbilisi and saw the work at this salon. I loved the results. I got my hair dyed and cut, all on the recommendation of a good professional."',
+                contact_label: 'Contact',
+                contact_title: 'Get in Touch',
+                contact_desc: 'Write or call us to book your visit',
+                contact_phone_title: 'Phone',
+                contact_phone_hint: 'Tap to call',
+                contact_location_title: 'Location',
+                contact_location_address: 'Tbilisi, Georgia',
+                contact_location_hint: 'Tap to view on map',
+                contact_hours_title: 'Working Hours',
+                contact_hours_text: 'Every day: 10:00 — 20:00',
+                map_open_title: 'Open in Google Maps',
+                map_open_subtitle: 'Tap for detailed directions',
+                footer_rights: 'All rights reserved.'
+            },
+            ru: {
+                nav_services: 'Услуги',
+                nav_about: 'О нас',
+                nav_reviews: 'Отзывы',
+                nav_contact: 'Контакт',
+                hero_badge: 'Премиум салон красоты в Тбилиси',
+                hero_subtitle: 'Красота — наше искусство',
+                hero_description: 'Познакомьтесь с Эльбрусом — профессиональным стилистом, который воплощает ваше видение в реальность. Стрижки, окрашивание, кератин и многое другое — всё под одной крышей.',
+                hero_call: 'Позвонить',
+                hero_location: 'Наш адрес',
+                scroll_down: 'Листайте вниз',
+                services_label: 'Услуги',
+                services_title: 'Наши услуги',
+                services_desc: 'Профессиональный сервис, который поднимет вашу красоту на новый уровень',
+                service_haircut: 'Стрижка',
+                service_haircut_desc: 'Профессиональная стрижка с учётом вашего индивидуального стиля',
+                service_coloring: 'Окрашивание',
+                service_coloring_desc: 'Балаяж, мелирование, полное окрашивание — любой цвет и техника',
+                service_keratin: 'Кератин',
+                service_keratin_desc: 'Кератиновое лечение для здоровых, блестящих и шелковистых волос',
+                service_styling: 'Укладка',
+                service_styling_desc: 'Профессиональная укладка для повседневных и торжественных образов',
+                service_extensions: 'Наращивание волос',
+                service_extensions_desc: 'K-tip и другие типы наращивания из материалов высшего качества',
+                service_consultation: 'Консультация',
+                service_consultation_desc: 'Бесплатная консультация по стилю и уходу за волосами',
+                about_label: 'О нас',
+                about_title: 'Где красота встречает мастерство',
+                about_text: 'Beauty Salon LORO — это место, где ваши волосы в лучших руках. Эльбрус, стилист и основатель салона, с многолетним опытом и признанным мастерством создаёт для вас идеальный стиль. Индивидуальный подход к каждому клиенту — наша главная ценность.',
+                stat_years: 'Лет',
+                stat_clients: 'Клиентов',
+                stat_rating: 'Рейтинг',
+                reviews_label: 'Отзывы',
+                reviews_title: 'Что говорят наши клиенты',
+                reviews_desc: 'Реальные отзывы с Google Maps',
+                review_1: '"Мне безумно понравился мой опыт в этом салоне и с Эльбрусом. Стрижка получилась потрясающей — стильной, свежей и идеально подходящей мне. Окрашивание тоже прекрасное, цвет невероятный и именно тот, что я хотела."',
+                review_2: '"Эльбрус, твоё мастерство превратило мою стрижку и окрашивание в ЛУЧШЕЕ, что я когда-либо пробовала! Твой талант и мастерство поистине исключительны. Если бы ты был ближе, ты был бы моим постоянным стилистом!"',
+                review_3: '"Я путешественник и постоянно перемещаюсь из страны в страну, поэтому мне приходится доверять отзывам. Очень редко я нахожу парикмахера, который мне так нравится — Эльбрус действительно исключителен!"',
+                review_4: '"Мне сделали потрясающую стрижку, которая получает столько комплиментов. Эльбрус очень профессионален: он выслушал и дал предложения без какого-либо давления. Привет из Бостона!"',
+                review_5: '"Я много путешествую и не могла доверять незнакомым парикмахерам. Пока не приехала в Тбилиси и не увидела работу этого салона. Мне понравился результат. Покрасила и подстриглась по рекомендации хорошего профессионала."',
+                contact_label: 'Контакт',
+                contact_title: 'Свяжитесь с нами',
+                contact_desc: 'Напишите или позвоните нам для записи',
+                contact_phone_title: 'Телефон',
+                contact_phone_hint: 'Нажмите чтобы позвонить',
+                contact_location_title: 'Адрес',
+                contact_location_address: 'Тбилиси, Грузия',
+                contact_location_hint: 'Нажмите чтобы посмотреть на карте',
+                contact_hours_title: 'Часы работы',
+                contact_hours_text: 'Ежедневно: 10:00 — 20:00',
+                map_open_title: 'Открыть в Google Maps',
+                map_open_subtitle: 'Нажмите для маршрута',
+                footer_rights: 'Все права защищены.'
+            }
+        };
+
+        let currentLang = 'ge';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update active lang button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+
+            // Update html lang attribute
+            const langMap = { ge: 'ka', en: 'en', ru: 'ru' };
+            document.documentElement.lang = langMap[lang];
+        }
+
+        // Lang button events
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+            });
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            navLinks.classList.toggle('open');
+            mobileOverlay.classList.toggle('active');
+        });
+
+        mobileOverlay.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            navLinks.classList.remove('open');
+            mobileOverlay.classList.remove('active');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navLinks.classList.remove('open');
+                mobileOverlay.classList.remove('active');
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER for Animations =====
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.reveal-up, .service-card, .review-card, .about-image-wrapper, .about-content, .contact-info, .map-wrapper').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Staggered animation for cards
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const cards = entry.target.querySelectorAll('.service-card, .review-card');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('visible');
+                        }, index * 150);
+                    });
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.services-grid, .reviews-grid').forEach(grid => {
+            staggerObserver.observe(grid);
+        });
+
+        // ===== FLOATING PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 6 + 3) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.background = Math.random() > 0.5 ? 'var(--lavender-300)' : 'var(--lavender-200)';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // ===== SMOOTH SCROLL for Nav Links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const isDecimal = text.includes('.');
+                const hasPlus = text.includes('+');
+                const numericValue = parseFloat(text);
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const currentValue = numericValue * easeOut;
+
+                    if (isDecimal) {
+                        counter.textContent = currentValue.toFixed(1);
+                    } else {
+                        counter.textContent = Math.floor(currentValue) + (hasPlus ? '+' : '');
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                requestAnimationFrame(update);
+            });
+        }
+
+        // Trigger counter animation when about section is visible
+        const aboutSection = document.getElementById('about');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        counterObserver.observe(aboutSection);
+    </script>
+</body>
+</html>
